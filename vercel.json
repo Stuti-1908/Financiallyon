@@ -1,0 +1,40 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": null,
+  "installCommand": null,
+  "outputDirectory": ".",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/financial-freedom-academy/",
+      "destination": "/rock-star-life-academy/",
+      "permanent": true
+    },
+    {
+      "source": "/get-debt-free-in-1-2-the-time/",
+      "destination": "/getdebtfree/",
+      "permanent": true
+    },
+    {
+      "source": "/qsm_quiz/retirement-literacy-iq/",
+      "destination": "/whats-your-financial-iq-take-this-quiz-find-out/",
+      "permanent": true
+    },
+    {
+      "source": "/qsm_quiz/",
+      "destination": "/whats-your-financial-iq-take-this-quiz-find-out/",
+      "permanent": true
+    },
+    {
+      "source": "/category/uncategorized/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap_index.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    }
+  ]
+}

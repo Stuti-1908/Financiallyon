@@ -1,0 +1,7 @@
+ErrorDocument 404 /404.html
+RedirectMatch 301 ^/financial-freedom-academy/?$ /rock-star-life-academy/
+RedirectMatch 301 ^/get-debt-free-in-1-2-the-time/?$ /getdebtfree/
+RedirectMatch 301 ^/qsm_quiz/retirement-literacy-iq/?$ /whats-your-financial-iq-take-this-quiz-find-out/
+RedirectMatch 301 ^/qsm_quiz/?$ /whats-your-financial-iq-take-this-quiz-find-out/
+RedirectMatch 301 ^/category/uncategorized/?$ /
+RedirectMatch 301 ^/sitemap_index\.xml$ /sitemap.xml
