@@ -4,6 +4,18 @@ const menu=$('#menu'),mb=$('.mb'),shut=()=>{menu.hidden=true;mb.setAttribute('ar
 mb.onclick=()=>{menu.hidden=!menu.hidden;mb.setAttribute('aria-expanded',String(!menu.hidden))};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){shut();mb.focus()}});
 menu.addEventListener('click',e=>{if(e.target.closest('a'))shut()});
+$$('.dd').forEach(d=>{const b=$('button',d),set=o=>{d.classList.toggle('on',o);b.setAttribute('aria-expanded',String(o))};
+  b.onclick=()=>set(!d.classList.contains('on'));d.addEventListener('focusout',e=>{if(!d.contains(e.relatedTarget))set(false)});
+  d.addEventListener('keydown',e=>{if(e.key==='Escape'&&d.classList.contains('on')){set(false);b.focus()}});addEventListener('click',e=>{if(!d.contains(e.target))set(false)})});
+// Dated promotions swap to their evergreen version by themselves.
+$$('[data-until]').forEach(e=>e.hidden=Date.now()>=Date.parse(e.dataset.until));$$('[data-from]').forEach(e=>e.hidden=Date.now()<Date.parse(e.dataset.from));
+// GoHighLevel: paste a form's ID between the quotes and that form replaces the page's own form.
+// While an ID is empty, the page keeps its own form. Each GoHighLevel form applies its own tag and holds the email consent checkbox.
+const GHL={credit:'',retirement:'',divorce:'',graduation:'',gifts:'',contact:''};
+$$('.fm[data-lead]').forEach(f=>{const id=GHL[f.dataset.lead];if(!id)return;const i=document.createElement('iframe');
+  i.src='https://api.leadconnectorhq.com/widget/form/'+id+'?'+new URLSearchParams({website_source:'thefinanciallyon.com',visitor_interest:f.dataset.lead});
+  i.id='inline-'+id;i.dataset.formId=id;i.title='Sign-up form';i.style.cssText='width:100%;min-height:520px;border:0;border-radius:20px;background:#fff';f.replaceWith(i);
+  if(!$('#ghl-js')){const s=document.createElement('script');s.id='ghl-js';s.src='https://link.msgsndr.com/js/form_embed.js';document.body.append(s)}});
 const pages=$$('main[data-t]');
 if(pages.length>1){
   const show=first=>{const id=location.hash.slice(1),el=id&&document.getElementById(id),p=pages.find(m=>m.id==='p-'+id)||(el&&el.closest('main[data-t]'))||pages[0];
