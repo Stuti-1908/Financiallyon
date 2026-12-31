@@ -14,3 +14,5 @@ Plain HTML, CSS and JavaScript. There is no build step: the files here are the w
 `main` is the live version. Changes are made on a branch and opened as a pull request, then merged into `main` once approved.
 
 The Vercel project `financial-lyon-website-v2` is connected to this repository. It makes a preview address for every pull request, and publishes `main` at https://financial-lyon-website-v2.vercel.app.
+
+Keep this repository under the GitHub account that Vercel is connected to. If it moves to another account, Vercel stops making previews and publishing.
